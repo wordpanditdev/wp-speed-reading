@@ -13,6 +13,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
+    "naive-ui": "^2.43.1",
+    "sass-embedded": "^1.92.1",
     "vite": "^7.1.2"
   }
 }

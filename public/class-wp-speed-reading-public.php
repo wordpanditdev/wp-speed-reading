@@ -96,8 +96,64 @@ class Wp_Speed_Reading_Public {
 		 * class.
 		 */
 
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wp-speed-reading-public.js', array( 'jquery' ), $this->version, false );
+		
+        // Production: load from built manifest.json
+        $manifest_path = plugin_dir_path(__DIR__) . 'public/js/manifest.json';
 
+        if (file_exists($manifest_path)) {
+            $manifest = json_decode(file_get_contents($manifest_path), true);
+            $entry = $manifest['src/main.js'];
+
+            wp_enqueue_script(
+                'wp-speed-reading-vue',
+                plugin_dir_url(__FILE__) . 'js/' . $entry['file'],
+                array(),
+                null,
+                true
+            );
+
+            if (!empty($entry['css'])) {
+                foreach ($entry['css'] as $css_file) {
+                    wp_enqueue_style(
+                        'wp-speed-reading-vue',
+                        plugin_dir_url(__FILE__) . 'js/' . $css_file,
+                        array(),
+                        null
+                    );
+                }
+            }
+        }
+
+	    // Mark script as type="module"
+		add_filter('script_loader_tag', function($tag, $handle, $src) {
+		    if ('wp-speed-reading-vue' === $handle) {
+		        return '<script type="module" src="' . esc_url($src) . '"></script>';
+		    }
+		    return $tag;
+		}, 10, 3);
+
+	}
+
+	/**
+	 * Register shortode.
+	 *
+	 * @since    1.0.0
+	 */
+	public function register_speed_reading_shortcode() {
+		add_shortcode( 'wp-speed-reading', [ $this, 'render_speed_reading_shortcode' ] );
+	}
+
+	public function render_speed_reading_shortcode( $atts ) {
+		$atts = shortcode_atts( [ 'id' => 0 ], $atts );
+
+		ob_start();
+		?>
+		<div class="wp-speed-reading-wrapper">
+			<div id = "wp-speed-reading-vue">
+			</div>
+		</div>
+		<?php
+		return ob_get_clean();
 	}
 
 }
