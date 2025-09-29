@@ -16,7 +16,7 @@
  * Plugin Name:       WP Speed Reading
  * Plugin URI:        https://wordpandit.com
  * Description:       This is a description of the plugin.
- * Version:           1.0.0
+ * Version:           1.0.2
  * Author:            Ren
  * Author URI:        https://wordpandit.com/
  * License:           GPL-2.0+
@@ -35,7 +35,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_SPEED_READING_VERSION', '1.0.1' );
+define( 'WP_SPEED_READING_VERSION', '1.0.2' );
 
 /**
  * The code that runs during plugin activation.
